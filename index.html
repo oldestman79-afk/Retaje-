@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى ريتاج</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; font-family: 'Arial', sans-serif;
+        }
+        /* نظام الصفحات */
+        .section {
+            display: none; width: 100%; height: 100%;
+            position: absolute; top: 0; left: 0;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .active { display: flex; flex-direction: column; }
+
+        /* المرحلة 1: كلمة السر */
+        #pass-section { background: #fce4ec; }
+        input { padding: 10px; border: 2px solid #f06292; border-radius: 10px; outline: none; text-align: center; }
+
+        /* المرحلة 2: الصفحة الوردية */
+        #pink-section { background: #f8bbd0; }
+
+        /* المرحلة 3: الرسالة */
+        #msg-section { background: #fff1f1; padding: 20px; color: #d81b60; line-height: 1.8; direction: rtl; }
+
+        /* المرحلة 4: أحبك */
+        #final-section { background: #ff4081; color: white; font-size: 3rem; font-weight: bold; }
+
+        /* تأثير القلوب المتساقطة */
+        .heart {
+            position: absolute; top: -20px;
+            user-select: none; pointer-events: none;
+            animation: fall linear forwards;
+            opacity: 0.6;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pass-section" class="section active">
+        <h2 style="color: #c2185b;">أدخلي كلمة السر</h2>
+        <input type="text" id="passInput" placeholder="حرف واحد فقط.." maxlength="1">
+        <button onclick="checkPass()" style="margin-top:10px; padding:8px 20px; background:#f06292; color:white; border:none; border-radius:5px;">دخول</button>
+    </div>
+
+    <div id="pink-section" class="section">
+        <h1 style="color: white; text-shadow: 2px 2px 5px rgba(0,0,0,0.1);">لحظات من أجلك...</h1>
+    </div>
+
+    <div id="msg-section" class="section">
+        <div style="max-width: 600px; font-size: 1.3rem;">
+            إلى أغلى ما أملك.. <b>ريتاج</b> ❤️<br>
+            ما حبيت أهديك كلمة حلوة وبس حبيت أبني لك عالم صغير يعبر عن اللي في قلبي. هذا الموقع اللي صممته لك كل نبضة وكل كلمة فيه تعبر عن شعوري تجاهك تعبت وأنا أتعلم وأبرمج هذا القلب ليكون هدية تليق بمكانتك في حياتي أتمنى كل ما تشوفينه تتذكرين إنك الشخص الوحيد اللي يسكن قلبي وروحي.<br>
+            <b>أحبك دائمًا</b>
+        </div>
+    </div>
+
+    <div id="final-section" class="section">
+        <div id="love-wall">I LOVE YOU <br> ريتاج</div>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if (pass === 'R' || pass === 'r') {
+                showSection('pink-section');
+                startHearts('pink-section', ['#ff69b4', '#ff1493', '#ffb6c1']);
+                
+                // الانتقال للرسالة بعد 10 ثوانٍ
+                setTimeout(() => {
+                    showSection('msg-section');
+                    startHearts('msg-section', ['#ffc0cb', '#e91e63', '🌸', '❤️']);
+                }, 10000);
+
+                // الانتقال لـ أحبك بعد 30 ثانية أخرى (إجمالي 40 ثانية)
+                setTimeout(() => {
+                    showSection('final-section');
+                }, 40000);
+            } else {
+                alert("خطأ! حاولي مرة أخرى يا ريتاجي");
+            }
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function startHearts(sectionId, colors) {
+            const container = document.getElementById(sectionId);
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                const isEmoji = colors[0].length > 7; // تمييز الإيموجي
+                heart.innerHTML = isEmoji ? colors[Math.floor(Math.random() * colors.length)] : '❤';
+                heart.style.color = isEmoji ? '' : colors[Math.floor(Math.random() * colors.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
